@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GTBPS - Guru Teg Bahadur Public School & College</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3a0ca3;
+      --secondary: #4361ee;
+      --accent: #4cc9f0;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4bb543;
+      --glass: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: var(--accent);
+      filter: drop-shadow(0 0 10px rgba(76, 201, 240, 0.5));
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--accent), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--light);
+      border: 1px solid var(--glass-border);
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .nav-btn:hover {
+      background: var(--glass);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+    }
+
+    .nav-btn.active {
+      background: var(--secondary);
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(67, 97, 238, 0.5);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* Page Container */
+    .page-container {
+      display: none;
+      padding: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .page-container.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page Headers */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem;
+      background: var(--glass);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .page-header.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .page-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, var(--accent), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Main Grid Container */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(280px, auto);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Frame Styles */
+    .frame {
+      background: var(--glass);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .frame.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .frame::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+    }
+
+    .frame:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      border-color: rgba(76, 201, 240, 0.5);
+    }
+
+    .frame h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .frame h3 i {
+      font-size: 1.2rem;
+    }
+
+    /* Content Sections */
+    .content-section {
+      background: var(--glass);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .content-section.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .content-section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .content-section p {
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Bookmark Navigation */
+    .bookmark-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .bookmark-link {
+      background: var(--glass);
+      color: var(--light);
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bookmark-link:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+    }
+
+    /* Frame 1 - Student Records */
+    .student-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .student-table th {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 0.8rem;
+      font-weight: 600;
+    }
+
+    .student-table td {
+      padding: 0.8rem;
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.3s;
+    }
+
+    .student-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .student-table tr:hover td {
+      background: rgba(76, 201, 240, 0.1);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(to right, var(--accent), var(--success));
+    }
+
+    /* Frame 2 - Subscription Form */
+    .subscription-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-input {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--light);
+      transition: all 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .radio-option input, .checkbox-option input {
+      accent-color: var(--accent);
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s;
+    }
+
+    .submit-btn:hover::after {
+      width: 300px;
+      height: 300px;
+      top: -50px;
+      left: -50px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+    }
+
+    /* Frame 3 - Bookmarks */
+    .bookmarks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .bookmark {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .bookmark:hover {
+      background: rgba(76, 201, 240, 0.1);
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .bookmark i {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .bookmark span {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Frame 4 - Map */
+    .map-container {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(0.5) contrast(1.2) brightness(0.9);
+      transition: filter 0.5s;
+    }
+
+    .map-frame:hover {
+      filter: grayscale(0) contrast(1) brightness(1);
+    }
+
+    .map-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26, 26, 46, 0.8);
+      padding: 0.8rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Course Cards */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--glass);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .course-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .course-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .course-card p {
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    /* Faculty Cards */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .faculty-card {
+      background: var(--glass);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      text-align: center;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .faculty-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .faculty-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+    }
+
+    .faculty-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .faculty-card .title {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: #ccc;
+    }
+
+    /* Resource Cards */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .resource-card {
+      background: var(--glass);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .resource-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .resource-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .resource-card p {
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    /* Contact Form */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item i {
+      font-size: 1.5rem;
+      color: var(--accent);
+      width: 40px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+      
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+        padding: 1rem;
+        border-top: 1px solid var(--glass-border);
+      }
+      
+      nav.active {
+        display: flex;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      .page-container {
+        padding: 1rem;
+      }
+      
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .bookmarks {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bookmarks {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .course-grid, .faculty-grid, .resource-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      <h1>Guru Teg Bahadur Public School & College</h1>
+    </div>
+    
+    <!-- Hamburger Menu -->
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <nav>
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="courses">Courses</button>
+      <button class="nav-btn" data-page="faculty">Faculty</button>
+      <button class="nav-btn" data-page="resources">Resources</button>
+      <button class="nav-btn" data-page="contact">Contact</button>
+    </nav>
+  </header>
+
+  <!-- Home Page -->
+  <div id="home" class="page-container active">
+    <div class="page-header">
+      <h2>Welcome to GTBPS</h2>
+      <p>Transformative learning experiences from a school that prepare students for the future. Our innovative approach combines cutting-edge technology with proven pedagogical methods.</p>
+    </div>
+
+    <!-- Bookmark Navigation for Home Page -->
+    <div class="bookmark-nav">
+      <a href="#student-performance" class="bookmark-link"><i class="fas fa-chart-line"></i> Student Performance</a>
+      <a href="#stay-updated" class="bookmark-link"><i class="fas fa-bell"></i> Stay Updated</a>
+      <a href="#quick-access" class="bookmark-link"><i class="fas fa-bookmark"></i> Quick Access</a>
+      <a href="#campus-location" class="bookmark-link"><i class="fas fa-map-marker-alt"></i> Campus Location</a>
+    </div>
+
+    <div class="grid-container">
+      <!-- Frame 1 - Student Records -->
+      <div class="frame" id="student-performance">
+        <h3><i class="fas fa-user-graduate"></i> Student Performance</h3>
+        <table class="student-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mohit</td>
+              <td>X</td>
+              <td>
+                92%
+                <div class="progress-bar">
+                  <div class="progress" style="width: 92%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Rishav</td>
+              <td>X</td>
+              <td>
+                88%
+                <div class="progress-bar">
+                  <div class="progress" style="width: 88%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Dasmeet</td>
+              <td>X</td>
+              <td>
+                95%
+                <div class="progress-bar">
+                  <div class="progress" style="width: 95%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Wasim</td>
+              <td>X</td>
+              <td>
+                78%
+                <div class="progress-bar">
+                  <div class="progress" style="width: 78%"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Frame 2 - Subscription Form -->
+      <div class="frame" id="stay-updated">
+        <h3><i class="fas fa-envelope"></i> Stay Updated</h3>
+        <form class="subscription-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+            <small class="email-error" style="color: #ff6b6b; display: none;">Please enter a valid email address</small>
+          </div>
+          
+          <div class="form-group">
+            <label>Select Your Role</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="role" value="student" required> Student
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="role" value="teacher"> Teacher
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="role" value="parent"> Parent
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" required> I agree to receive updates
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox"> Send me promotional content
+              </label>
+            </div>
+          </div>
+          
+          <button type="submit" class="submit-btn">Subscribe Now</button>
+        </form>
+      </div>
+
+      <!-- Frame 3 - Bookmarks -->
+      <div class="frame" id="quick-access">
+        <h3><i class="fas fa-bookmark"></i> Quick Access</h3>
+        <div class="bookmarks">
+          <div class="bookmark" data-target="academic-calendar">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Academic Calendar</span>
+          </div>
+          <div class="bookmark" data-target="e-library">
+            <i class="fas fa-book"></i>
+            <span>E-Library</span>
+          </div>
+          <div class="bookmark" data-target="performance-analytics">
+            <i class="fas fa-chart-line"></i>
+            <span>Performance Analytics</span>
+          </div>
+          <div class="bookmark" data-target="help-center">
+            <i class="fas fa-question-circle"></i>
+            <span>Help Center</span>
+          </div>
+          <div class="bookmark" data-target="resources">
+            <i class="fas fa-file-alt"></i>
+            <span>Resources</span>
+          </div>
+          <div class="bookmark" data-target="student-forum">
+            <i class="fas fa-users"></i>
+            <span>Student Forum</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 4 - Map -->
+      <div class="frame" id="campus-location">
+        <h3><i class="fas fa-map-marker-alt"></i> Campus Location</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58513.33814257119!2d87.2463610246459!3d23.56543957172538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f76dee9b1a05d7%3A0xfbd58151bc6af409!2sGuru%20Tegh%20Bahadur%20Public%20School!5e0!3m2!1sen!2sin!4v1759837606629!5m2!1sen!2sin" 
+            width="100%" 
+            height="100%" 
+            style="border:0; border-radius: 1rem;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+          <div class="map-overlay">
+            G.T.B.P.S Durgapur
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookmark Content Sections -->
+    <div class="content-section" id="academic-calendar">
+      <h3><i class="fas fa-calendar-alt"></i> Academic Calendar</h3>
+      <p>Stay organized with our comprehensive academic calendar. Important dates, holidays, examination schedules, and submission deadlines are all available here.</p>
+        <ul>
+        <li>Academic Year Commencement: March 17, 2026</li>
+        <li>Summer Break: May 15–June 30, 2026</li>
+        <li>Regular Classes: July 1, 2026</li>
+        <li>Half-Yearly Examinations: September 15–25, 2026</li>
+        <li>Diwali Break: November 2–9, 2026</li>
+        <li>Annual Examinations: December 14–29, 2026</li>
+        <li>Result: December 31, 2026</li>
+        </ul>
+    </div>
+
+    <div class="content-section" id="e-library">
+      <h3><i class="fas fa-book"></i> E-Library</h3>
+      <p>Access our extensive digital library with over 50,000 books, journals, research papers, and multimedia resources. Our e-library is available 24/7 from any device.</p>
+      <p>Features include:</p>
+      <ul>
+        <li>Digital textbooks for all courses</li>
+        <li>Research databases and academic journals</li>
+        <li>Audiobooks and educational videos</li>
+        <li>Citation tools and research assistance</li>
+        <li>Personalized reading recommendations</li>
+      </ul>
+    </div>
+
+    <div class="content-section" id="performance-analytics">
+      <h3><i class="fas fa-chart-line"></i> Performance Analytics</h3>
+      <p>Track your academic progress with our comprehensive analytics dashboard. Identify strengths, areas for improvement, and receive personalized recommendations.</p>
+      <p>Our analytics platform provides:</p>
+      <ul>
+        <li>Grade tracking and trend analysis</li>
+        <li>Comparative performance metrics</li>
+        <li>Subject-wise proficiency assessment</li>
+        <li>Personalized study recommendations</li>
+        <li>Progress reports and predictive analytics</li>
+      </ul>
+    </div>
+
+    <div class="content-section" id="help-center">
+      <h3><i class="fas fa-question-circle"></i> Help Center</h3>
+      <p>Get assistance whenever you need it. Our help center provides answers to frequently asked questions, technical support, and access to our support team.</p>
+      <p>Support options include:</p>
+      <ul>
+        <li>24/7 Live chat support</li>
+        <li>Comprehensive knowledge base</li>
+        <li>Video tutorials and guides</li>
+        <li>Technical troubleshooting</li>
+        <li>Faculty and administrative support</li>
+      </ul>
+    </div>
+
+    <div class="content-section" id="student-forum">
+      <h3><i class="fas fa-users"></i> Student Forum</h3>
+      <p>Connect with peers, ask questions, share knowledge, and collaborate on projects in our vibrant student community forum.</p>
+      <p>Forum features include:</p>
+      <ul>
+        <li>Subject-specific discussion boards</li>
+        <li>Peer-to-peer tutoring and assistance</li>
+        <li>Study group formation tools</li>
+        <li>Resource sharing and recommendations</li>
+        <li>Faculty Q&A sessions</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Courses Page -->
+  <div id="courses" class="page-container">
+    <div class="page-header">
+      <h2>Our Courses</h2>
+      <p>Explore our comprehensive curriculum designed to prepare students for success in the modern world. From foundational subjects to specialized advanced topics.</p>
+    </div>
+
+    <div class="bookmark-nav">
+      <a href="#school" class="bookmark-link"><i class="fas fa-user-school"></i> School</a>
+      <a href="#undergraduate" class="bookmark-link"><i class="fas fa-user-graduate"></i> Undergraduate</a>
+      <a href="#postgraduate" class="bookmark-link"><i class="fas fa-user-tie"></i> Postgraduate</a>
+      <a href="#certification" class="bookmark-link"><i class="fas fa-certificate"></i> Certification</a>
+      <a href="#research" class="bookmark-link"><i class="fas fa-flask"></i> Research Programs</a>
+    </div>
+
+    <div class="content-section" id="school">
+  <h3><i class="fas fa-user-school"></i> School Programs</h3>
+  <p>Our school curriculum nurtures curiosity, creativity, and character from foundational years through senior secondary education.</p>
+  
+  <div class="course-grid">
+    <div class="course-card">
+      <h4>Primary Section</h4>
+      <p>Focus on literacy, numeracy, environmental awareness, and foundational life skills through interactive learning.</p>
+      <div class="course-meta">
+        <span><i class="fas fa-clock"></i> Grades 1–5</span>
+        <span><i class="fas fa-users"></i> Holistic Development</span>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <h4>Middle School</h4>
+      <p>Integrated curriculum covering science, mathematics, social studies, and languages with project-based learning.</p>
+      <div class="course-meta">
+        <span><i class="fas fa-clock"></i> Grades 6–8</span>
+        <span><i class="fas fa-users"></i> Skill Building</span>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <h4>Senior Secondary</h4>
+      <p>Stream-based specialization in Science, Commerce, or Humanities with preparation for competitive exams and higher education.</p>
+      <div class="course-meta">
+        <span><i class="fas fa-clock"></i> Grades 11–12</span>
+        <span><i class="fas fa-users"></i> Stream Choice</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="content-section" id="undergraduate">
+      <h3><i class="fas fa-user-graduate"></i> Undergraduate Programs</h3>
+      <p>Our undergraduate programs provide a strong foundation in core disciplines while allowing for specialization in advanced topics.</p>
+      
+      <div class="course-grid">
+        <div class="course-card">
+          <h4>Science</h4>
+          <p>Comprehensive program covering algorithms, data structures, software engineering, and artificial intelligence.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 4 Years</span>
+            <span><i class="fas fa-users"></i> 120 Credits</span>
+          </div>
+        </div>
+        
+        <div class="course-card">
+          <h4>Electrical Engineering</h4>
+          <p>Focus on circuit design, power systems, electronics, and telecommunications with hands-on laboratory work.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 4 Years</span>
+            <span><i class="fas fa-users"></i> 128 Credits</span>
+          </div>
+        </div>
+        
+        <div class="course-card">
+          <h4>Business Administration</h4>
+          <p>Develop management skills with courses in finance, marketing, operations, and strategic decision-making.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 3 Years</span>
+            <span><i class="fas fa-users"></i> 90 Credits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="postgraduate">
+      <h3><i class="fas fa-user-tie"></i> Postgraduate Programs</h3>
+      <p>Advanced programs for specialized knowledge and research in cutting-edge fields.</p>
+      
+      <div class="course-grid">
+        <div class="course-card">
+          <h4>Data Science</h4>
+          <p>Master statistical analysis, machine learning, and big data technologies for data-driven decision making.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 2 Years</span>
+            <span><i class="fas fa-users"></i> 60 Credits</span>
+          </div>
+        </div>
+        
+        <div class="course-card">
+          <h4>Renewable Energy</h4>
+          <p>Advanced study of solar, wind, and other renewable energy technologies and their implementation.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 2 Years</span>
+            <span><i class="fas fa-users"></i> 64 Credits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="certification">
+      <h3><i class="fas fa-certificate"></i> Certification Programs</h3>
+      <p>Short-term certification programs to enhance specific skills and boost career prospects.</p>
+      
+      <div class="course-grid">
+        <div class="course-card">
+          <h4>Digital Marketing</h4>
+          <p>Learn SEO, social media marketing, content strategy, and analytics to drive online business growth.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 6 Months</span>
+            <span><i class="fas fa-users"></i> Professional</span>
+          </div>
+        </div>
+        
+        <div class="course-card">
+          <h4>Web Development</h4>
+          <p>Master front-end and back-end development with modern frameworks and technologies.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 8 Months</span>
+            <span><i class="fas fa-users"></i> Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="research">
+      <h3><i class="fas fa-flask"></i> Research Programs</h3>
+      <p>Doctoral and post-doctoral research opportunities in cutting-edge fields with world-class faculty mentorship.</p>
+      
+      <div class="course-grid">
+        <div class="course-card">
+          <h4>PhD in Computer Science</h4>
+          <p>Research opportunities in AI, cybersecurity, data science, and human-computer interaction.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 3-5 Years</span>
+            <span><i class="fas fa-users"></i> Research</span>
+          </div>
+        </div>
+        
+        <div class="course-card">
+          <h4>PhD in Engineering</h4>
+          <p>Advanced research in renewable energy, materials science, robotics, and sustainable systems.</p>
+          <div class="course-meta">
+            <span><i class="fas fa-clock"></i> 3-5 Years</span>
+            <span><i class="fas fa-users"></i> Research</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Page -->
+  <div id="faculty" class="page-container">
+    <div class="page-header">
+      <h2>Our Faculty</h2>
+      <p>Learn from distinguished educators and researchers who are experts in their fields and dedicated to student success.</p>
+    </div>
+
+    <div class="bookmark-nav">
+      <a href="#computer-science-faculty" class="bookmark-link"><i class="fas fa-laptop-code"></i>Science</a>
+      <a href="#engineering-faculty" class="bookmark-link"><i class="fas fa-cogs"></i> Commerce </a>
+      <a href="#business-faculty" class="bookmark-link"><i class="fas fa-chart-line"></i> Humanities </a>
+    </div>
+
+    <div class="content-section" id="computer-science-faculty">
+      <h3><i class="fas fa-laptop-code"></i>Science Faculty</h3>
+      <p>Our science faculty includes experts in artificial intelligence, cybersecurity, software engineering, and data science.</p>
+      
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Anjali Sharma</h4>
+          <p class="title">Professor of Physics</p>
+          <p>PhD from IIT Madras. Specializes in quantum mechanics, electromagnetism, and condensed matter physics.</p>
+        </div>
+        
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Meera Joshi</h4>
+          <p class="title">Professor of Mathematics</p>
+          <p>PhD from IIT Kanpur. Specializes in linear algebra, real analysis, and mathematical modeling.</p>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Rajiv Mehta</h4>
+          <p class="title">Professor of Chemistry</p>
+          <p>PhD from Jadavpur University. Specializes in thermodynamics, quantum chemistry, and molecular spectroscopy.</p>
+        </div>
+        
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Priya Desai</h4>
+          <p class="title">Professor of Biology</p>
+          <p>PhD from IISc Bangalore. Specializes in molecular biology, genetics, and biotechnology.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="engineering-faculty">
+      <h3><i class="fas fa-cogs"></i> Commerce</h3>
+      <p>Our commerce faculty combines academic excellence with real-world business experience.</p>
+      
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Sanjay Kumar</h4>
+          <p class="title">Professor of Business Studies</p>
+          <p>PhD from IIM Bangalore. Specializes in business strategy, organizational behavior, and financial management.</p>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Sanjay Kumar</h4>
+          <p class="title">Professor of Biswanath Das</p>
+          <p>PhD from IIM Calcutta. Specializes in financial reporting, strategic cost management, and corporate governance.</p>
+        </div>
+        
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Meera Joshi</h4>
+          <p class="title">Professor of Mathematics</p>
+          <p>PhD from IIT Kanpur. Specializes in linear algebra, real analysis, and mathematical modeling.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="business-faculty">
+      <h3><i class="fas fa-chart-line"></i> Humanities</h3>
+      <p>Our humanities faculty blends scholarly depth with cultural insight to shape thoughtful global citizens </p>
+      
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Rohan Malhotra</h4>
+          <p class="title">Professor of Geography</p>
+          <p>PhD from Jawaharlal Nehru University. Specializes in climatology, urban geography, and remote sensing.</p>
+        </div>
+        
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Neha Gupta</h4>
+          <p class="title">Professor of History</p>
+          <p>PhD from University of Hyderabad. Specializes in medieval Indian history, historiography, and cultural heritage studies.</p>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-img">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Dr. Babita Gupta</h4>
+          <p class="title">Professor of Political Science</p>
+          <p>PhD from Tata Institute of Social Sciences. Specializes in public policy, comparative politics, and international relations.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Resources Page -->
+  <div id="resources" class="page-container">
+    <div class="page-header">
+      <h2>Learning Resources</h2>
+      <p>Access a wide range of educational materials, tools, and support services to enhance your learning experience.</p>
+    </div>
+
+    <div class="bookmark-nav">
+      <a href="#digital-resources" class="bookmark-link"><i class="fas fa-laptop"></i> Digital Resources</a>
+      <a href="#research-tools" class="bookmark-link"><i class="fas fa-search"></i> Research Tools</a>
+      <a href="#career-services" class="bookmark-link"><i class="fas fa-briefcase"></i> Career Services</a>
+    </div>
+
+    <div class="content-section" id="digital-resources">
+      <h3><i class="fas fa-laptop"></i> Digital Resources</h3>
+      <p>Our digital resources provide 24/7 access to learning materials, interactive content, and collaborative tools.</p>
+      
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h4><i class="fas fa-video"></i> Video Lectures</h4>
+          <p>Access recorded lectures from top faculty members, with searchable transcripts and interactive quizzes.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-book-open"></i> Interactive Textbooks</h4>
+          <p>Digital textbooks with embedded assessments, simulations, and personalized learning pathways.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-project-diagram"></i> Virtual Labs</h4>
+          <p>Practice in simulated laboratory environments with real-time feedback and guidance.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-chalkboard-teacher"></i> Online Tutoring</h4>
+          <p>One-on-one tutoring sessions with subject matter experts available 24/7.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="research-tools">
+      <h3><i class="fas fa-search"></i> Research Tools</h3>
+      <p>Advanced tools and resources to support academic research and scholarly work.</p>
+      
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h4><i class="fas fa-database"></i> Research Databases</h4>
+          <p>Access to thousands of academic journals, research papers, and scientific publications.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-chart-bar"></i> Data Analysis Software</h4>
+          <p>Licensed access to SPSS, MATLAB, R, Python, and other data analysis tools.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-file-alt"></i> Citation Management</h4>
+          <p>Tools like Zotero and Mendeley to organize references and generate citations.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-microscope"></i> Specialized Software</h4>
+          <p>Discipline-specific software for engineering, design, architecture, and scientific research.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="career-services">
+      <h3><i class="fas fa-briefcase"></i> Career Services</h3>
+      <p>Comprehensive support for career planning, job search, and professional development.</p>
+      
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h4><i class="fas fa-user-tie"></i> Career Counseling</h4>
+          <p>One-on-one career guidance, resume reviews, and interview preparation sessions.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-network-wired"></i> Industry Connections</h4>
+          <p>Networking events, industry partnerships, and recruitment opportunities with top companies.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-graduation-cap"></i> Internship Programs</h4>
+          <p>Structured internship opportunities with industry leaders and research institutions.</p>
+        </div>
+        
+        <div class="resource-card">
+          <h4><i class="fas fa-rocket"></i> Entrepreneurship Support</h4>
+          <p>Resources and mentorship for students interested in starting their own ventures.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Page -->
+  <div id="contact" class="page-container">
+    <div class="page-header">
+      <h2>Contact Us</h2>
+      <p>Get in touch with our team for any questions, support, or information about our programs and services.</p>
+    </div>
+
+    <div class="bookmark-nav">
+      <a href="#contact-info" class="bookmark-link"><i class="fas fa-info-circle"></i> Contact Information</a>
+      <a href="#send-message" class="bookmark-link"><i class="fas fa-envelope"></i> Send Message</a>
+      <a href="#visit-campus" class="bookmark-link"><i class="fas fa-map-marked-alt"></i> Visit Campus</a>
+    </div>
+
+    <div class="content-section" id="contact-info">
+      <h3><i class="fas fa-info-circle"></i> Contact Information</h3>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Main Campus</h4>
+              <p>Gtbps<br>Durgapur, West Bengal 713204</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 343 257 5873<br>+91 6295 689 885</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p>gtbps.durgapur@gmail.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Office Hours</h4>
+              <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form" id="send-message">
+          <h4>Send Us a Message</h4>
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="form-input" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" class="form-input" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" id="visit-campus">
+      <h3><i class="fas fa-map-marked-alt"></i> Visit Campus</h3>
+      <p>Our school is like a mini world where students come from all sections of the society, irrespective of caste, creed and religion. We follow Guru Teg Bahadurji's idealism where Guruji has talked of a school and college as an institution, a mint, in fact a university where human life is prepared and mended so that man may achieve his cherished aim in life. The school epitomizes a child friendly ambience making the little ones feel at home.</p>
+      <div class="map-container" style="height: 400px; margin-top: 1.5rem;">
+        <iframe 
+          class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58513.33814257119!2d87.2463610246459!3d23.56543957172538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f76dee9b1a05d7%3A0xfbd58151bc6af409!2sGuru%20Tegh%20Bahadur%20Public%20School!5e0!3m2!1sen!2sin!4v1759837606629!5m2!1sen!2sin"  
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+        <div class="map-overlay">
+          Kazi Nazrul Islam Rd, Prantika, A-Zone, Durgapur, West Bengal 713204 - Schedule your visit today!
+        </div>
+      </div>
+      
+      <div style="margin-top: 2rem;">
+        <h4>Campus Tour Information</h4>
+        <p>We offer guided campus tours Monday through Friday at 10:00 AM and 2:00 PM. Tours include visits to our academic buildings, library, student centers, and recreational facilities.</p>
+        <p>To schedule a campus tour, please contact our admissions office at <strong>+91 (3432) 575 873</strong> or email <strong>gtbps.durgapur@gmail.com</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation functionality
+    document.querySelectorAll('.nav-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons and pages
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        document.querySelectorAll('.page-container').forEach(page => {
+          page.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Show corresponding page
+        const pageId = this.getAttribute('data-page');
+        document.getElementById(pageId).classList.add('active');
+        
+        // Close mobile menu if open
+        document.querySelector('nav').classList.remove('active');
+        document.querySelector('.hamburger').classList.remove('active');
+        
+        // Scroll to top of page
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Trigger scroll animations for new page
+        setTimeout(observeElements, 100);
+      });
+    });
+
+    // Hamburger menu functionality
+    document.querySelector('.hamburger').addEventListener('click', function() {
+      this.classList.toggle('active');
+      document.querySelector('nav').classList.toggle('active');
+    });
+
+    // Bookmark functionality for Quick Access
+    document.querySelectorAll('.bookmark').forEach(bookmark => {
+      bookmark.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+          // Scroll to the target section
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+          
+          // Add highlight effect
+          targetElement.style.backgroundColor = 'rgba(76, 201, 240, 0.1)';
+          setTimeout(() => {
+            targetElement.style.backgroundColor = '';
+          }, 2000);
+        }
+      });
+    });
+
+    // Email validation for subscription form
+    document.querySelector('.subscription-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('email');
+      const emailError = document.querySelector('.email-error');
+      const email = emailInput.value.trim();
+      
+      // Simple email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (!emailRegex.test(email)) {
+        emailError.style.display = 'block';
+        emailInput.focus();
+        return;
+      }
+      
+      emailError.style.display = 'none';
+      
+      const role = document.querySelector('input[name="role"]:checked');
+      
+      if (!role) {
+        alert('Please select your role');
+        return;
+      }
+      
+      // Show success message
+      alert(`Thank you for subscribing! Updates will be sent to ${email}`);
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Contact form submission
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('contact-email');
+      const email = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address');
+        emailInput.focus();
+        return;
+      }
+      
+      // Show success message
+      alert('Thank you for your message! We will get back to you soon.');
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Smooth scrolling for bookmark links
+    document.querySelectorAll('.bookmark-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+          
+          // Add highlight effect
+          targetElement.style.backgroundColor = 'rgba(76, 201, 240, 0.1)';
+          setTimeout(() => {
+            targetElement.style.backgroundColor = '';
+          }, 2000);
+        }
+      });
+    });
+
+    // Scroll animation using Intersection Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    function observeElements() {
+      // Observe elements for scroll animations
+      document.querySelectorAll('.page-header, .frame, .content-section, .course-card, .faculty-card, .resource-card').forEach(el => {
+        el.classList.remove('visible');
+        observer.observe(el);
+      });
+    }
+
+    // Initialize scroll animations when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      observeElements();
+    });
+  </script>
+</body>
+</html>
